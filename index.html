@@ -105,10 +105,13 @@ h1, h2, h3 { line-height: 1.25; }
 .muted { color: var(--muted); }
 
 .btn {
+  display: inline-block;
   border: none;
   border-radius: 9px;
   padding: 11px 17px;
   font-weight: bold;
+  text-decoration: none;
+  text-align: center;
 }
 
 .primary {
@@ -116,10 +119,18 @@ h1, h2, h3 { line-height: 1.25; }
   color: white;
 }
 
+.primary:hover {
+  background: #06665e;
+}
+
 .secondary {
   background: white;
   color: var(--teal);
   border: 1px solid var(--border);
+}
+
+.secondary:hover {
+  background: var(--light);
 }
 
 /* HERO */
@@ -156,30 +167,6 @@ h1, h2, h3 { line-height: 1.25; }
 }
 
 .section-heading h2 { margin: 0; }
-
-<div class="game-card">
-  <h2>🩺 MedQuest</h2>
-  <p>Test your medical knowledge with interactive MCQs.</p>
-  <a href="medical-quiz.html">Start Playing →</a>
-</div>
-
-<style>
-.game-card {
-  background: #e5f5f1;
-  padding: 25px;
-  border-radius: 15px;
-  margin: 20px 0;
-}
-.game-card a {
-  display: inline-block;
-  background: #087c72;
-  color: white;
-  padding: 11px 18px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-}
-</style>
 
 /* NEWS CARDS */
 
@@ -252,6 +239,47 @@ h1, h2, h3 { line-height: 1.25; }
   background: #fff2d6;
 }
 
+/* MEDQUEST GAME CARD */
+
+.game-card {
+  background: linear-gradient(120deg, #e5f5f1, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  margin: 35px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  transition: .2s;
+}
+
+.game-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #123b3d12;
+}
+
+.game-card h2 {
+  color: var(--dark);
+  margin: 0 0 8px;
+}
+
+.game-card p {
+  color: var(--muted);
+  margin: 0;
+  max-width: 600px;
+}
+
+.game-card .game-icon {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+.game-card .btn {
+  white-space: nowrap;
+}
+
 /* FILTERS */
 
 .filters {
@@ -312,7 +340,10 @@ h1, h2, h3 { line-height: 1.25; }
 
 .field.full { grid-column: 1 / -1; }
 
-.field label { font-weight: bold; font-size: 14px; }
+.field label {
+  font-weight: bold;
+  font-size: 14px;
+}
 
 .field input,
 .field textarea,
@@ -393,7 +424,14 @@ footer p {
 
   nav { justify-content: center; }
 
-  nav button { padding: 8px; font-size: 13px; }
+  nav button {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .game-card {
+    padding: 20px;
+  }
 }
 </style>
 </head>
@@ -431,6 +469,7 @@ footer p {
 
   <div class="hero">
     <p>READ WIDELY. THINK CRITICALLY.</p>
+
     <h1>Medical news,<br>without the noise.</h1>
 
     <p>
@@ -449,12 +488,35 @@ footer p {
 
   <div class="section-heading">
     <h2>Editor's Picks</h2>
+
     <button class="btn primary" onclick="showPage('latest')">
       View all →
     </button>
   </div>
 
   <div class="news-grid" id="homeNews"></div>
+
+  <!-- MEDQUEST GAME CARD -->
+
+  <div class="game-card">
+
+    <div>
+      <div class="game-icon">🧠</div>
+
+      <h2>MedQuest — Test Your Medical Knowledge</h2>
+
+      <p>
+        Challenge yourself with NEET PG-style medical MCQs.
+        Test your clinical knowledge, improve your concepts
+        and track your score.
+      </p>
+    </div>
+
+    <a href="medical-quiz.html" class="btn primary">
+      Play MedQuest →
+    </a>
+
+  </div>
 
 </section>
 
@@ -463,11 +525,15 @@ footer p {
 <section class="page" id="latest">
 
   <h1>Latest Medical News</h1>
-  <p class="muted">Explore the latest stories and medical developments.</p>
+
+  <p class="muted">
+    Explore the latest stories and medical developments.
+  </p>
 
   <div class="section-heading">
     <div class="search-row">
       <input id="search" placeholder="Search medical news...">
+
       <select id="sort">
         <option value="newest">Newest first</option>
         <option value="oldest">Oldest first</option>
@@ -496,14 +562,33 @@ footer p {
 <section class="page" id="topics">
 
   <h1>Explore Medical Topics</h1>
-  <p class="muted">Choose a category to explore relevant stories.</p>
+
+  <p class="muted">
+    Choose a category to explore relevant stories.
+  </p>
 
   <div class="topic-list">
-    <button class="topic" onclick="chooseTopic('Public Health')">🌍 Public Health</button>
-    <button class="topic" onclick="chooseTopic('Research')">🔬 Research</button>
-    <button class="topic" onclick="chooseTopic('Clinical Practice')">🩺 Clinical Practice</button>
-    <button class="topic" onclick="chooseTopic('Medical Education')">📚 Medical Education</button>
-    <button class="topic" onclick="chooseTopic('Global Health')">🤝 Global Health</button>
+
+    <button class="topic" onclick="chooseTopic('Public Health')">
+      🌍 Public Health
+    </button>
+
+    <button class="topic" onclick="chooseTopic('Research')">
+      🔬 Research
+    </button>
+
+    <button class="topic" onclick="chooseTopic('Clinical Practice')">
+      🩺 Clinical Practice
+    </button>
+
+    <button class="topic" onclick="chooseTopic('Medical Education')">
+      📚 Medical Education
+    </button>
+
+    <button class="topic" onclick="chooseTopic('Global Health')">
+      🤝 Global Health
+    </button>
+
   </div>
 
 </section>
@@ -513,7 +598,10 @@ footer p {
 <section class="page" id="saved">
 
   <h1>Saved Articles</h1>
-  <p class="muted">Your personal medical reading list.</p>
+
+  <p class="muted">
+    Your personal medical reading list.
+  </p>
 
   <div class="news-grid" id="savedNews"></div>
 
@@ -524,6 +612,7 @@ footer p {
 <section class="page" id="feedback">
 
   <h1>Feedback & Suggestions</h1>
+
   <p class="muted">
     Help us make MEDBrief more useful for students and healthcare professionals.
   </p>
@@ -536,6 +625,7 @@ footer p {
 
         <div class="field">
           <label for="feedbackType">Feedback category</label>
+
           <select id="feedbackType" required>
             <option value="">Select category</option>
             <option>Suggest a medical news story</option>
@@ -548,11 +638,13 @@ footer p {
 
         <div class="field">
           <label for="email">Email address (optional)</label>
+
           <input type="email" id="email" placeholder="you@example.com">
         </div>
 
         <div class="field full">
           <label for="message">Your message</label>
+
           <textarea id="message" required
             placeholder="Write your suggestions here..."></textarea>
         </div>
@@ -582,12 +674,20 @@ footer p {
   <div class="panel">
 
     <h2>Subscribe to MEDBrief</h2>
-    <p class="muted">Get updates and editorial highlights.</p>
+
+    <p class="muted">
+      Get updates and editorial highlights.
+    </p>
 
     <form id="newsletterForm" class="search-row">
+
       <input type="email" id="newsletterEmail"
         placeholder="Enter your email address" required>
-      <button class="btn primary">Subscribe</button>
+
+      <button class="btn primary" type="submit">
+        Subscribe
+      </button>
+
     </form>
 
     <div class="success" id="newsletterSuccess">
@@ -601,10 +701,6 @@ footer p {
   </div>
 
 </section>
-
-<button onclick="window.location.href='medical-quiz.html'">
-  🧠 MedQuest Quiz
-</button>
 
 <!-- ABOUT -->
 
@@ -652,12 +748,19 @@ footer p {
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
   <div class="container">
+
     <h2>✚ MEDBrief</h2>
+
     <p>Medical news. Research. Evidence. Knowledge.</p>
+
     <p>© 2026 MEDBrief. All rights reserved.</p>
+
     <p>Always verify medical information with original sources.</p>
+
   </div>
 </footer>
 
@@ -774,12 +877,14 @@ function createCard(article) {
       <p>${article.summary}</p>
 
       <div class="card-footer">
+
         <span>${article.source}</span>
 
         <a href="${article.url}"
           target="_blank" rel="noopener noreferrer">
           Read source ↗
         </a>
+
       </div>
 
     </article>
@@ -789,8 +894,10 @@ function createCard(article) {
 // HOME NEWS
 
 function renderHome() {
+
   document.getElementById("homeNews").innerHTML =
     articles.slice(0, 3).map(createCard).join("");
+
 }
 
 // ALL NEWS
@@ -814,6 +921,7 @@ function renderNews() {
       .includes(search);
 
     return matchesCategory && matchesSearch;
+
   });
 
   if (sort === "newest") {
@@ -835,6 +943,7 @@ function renderNews() {
     filtered.length
       ? filtered.map(createCard).join("")
       : "<p>No matching articles found.</p>";
+
 }
 
 // FILTERS
@@ -852,6 +961,7 @@ document.querySelectorAll(".filter").forEach(button => {
     button.classList.add("active");
 
     renderNews();
+
   });
 
 });
@@ -870,6 +980,7 @@ function chooseTopic(topic) {
   document.getElementById("search").value = "";
 
   showPage("latest");
+
 }
 
 // SEARCH AND SORT
@@ -898,6 +1009,7 @@ function toggleSave(id) {
   renderHome();
   renderNews();
   renderSaved();
+
 }
 
 function renderSaved() {
@@ -910,73 +1022,10 @@ function renderSaved() {
     savedArticles.length
       ? savedArticles.map(createCard).join("")
       : "<p>You have not saved any articles yet.</p>";
+
 }
 
 // FEEDBACK FORM
 
 document.getElementById("feedbackForm")
-  .addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const feedback = {
-      type: document.getElementById("feedbackType").value,
-      email: document.getElementById("email").value,
-      message: document.getElementById("message").value,
-      date: new Date().toISOString()
-    };
-
-    const previous = JSON.parse(
-      localStorage.getItem("medbriefFeedback") || "[]"
-    );
-
-    previous.push(feedback);
-
-    localStorage.setItem(
-      "medbriefFeedback",
-      JSON.stringify(previous)
-    );
-
-    document.getElementById("feedbackSuccess")
-      .classList.add("show");
-
-    this.reset();
-  });
-
-// NEWSLETTER FORM
-
-document.getElementById("newsletterForm")
-  .addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const email =
-      document.getElementById("newsletterEmail").value;
-
-    const subscriptions = JSON.parse(
-      localStorage.getItem("medbriefNewsletter") || "[]"
-    );
-
-    subscriptions.push(email);
-
-    localStorage.setItem(
-      "medbriefNewsletter",
-      JSON.stringify(subscriptions)
-    );
-
-    document.getElementById("newsletterSuccess")
-      .classList.add("show");
-
-    this.reset();
-  });
-
-// INITIALISE WEBSITE
-
-renderHome();
-renderNews();
-renderSaved();
-
-</script>
-
-</body>
-</html>
+  .addEventListener("submit", function(event)
