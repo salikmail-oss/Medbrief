@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedQuest - Medical Quiz</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#102e3a,#087c72);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.game{
+  width:100%;
+  max-width:650px;
+  background:white;
+  border-radius:20px;
+  padding:28px;
+  box-shadow:0 15px 50px #0003;
+}
+h1{text-align:center;color:#087c72;margin-top:0}
+.subtitle{text-align:center;color:#68777c}
+.stats{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  background:#eaf6f3;
+  padding:13px;
+  border-radius:10px;
+  margin:20px 0;
+  font-weight:bold;
+}
+.progress{
+  height:9px;
+  background:#e5eeee;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+.progress-bar{
+  height:100%;
+  width:0;
+  background:#087c72;
+  transition:.3s;
+}
+.question{font-size:20px;font-weight:bold;margin:22px 0}
+.option{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:14px;
+  margin:10px 0;
+  border:2px solid #e2eae7;
+  border-radius:10px;
+  background:white;
+  cursor:pointer;
+  transition:.2s;
+}
+.option:hover:not(:disabled){
+  border-color:#087c72;
+  background:#effaf7;
+}
+.option:disabled{cursor:default}
+.correct{background:#d8f5df!important;border-color:#219653!important}
+.wrong{background:#ffe0e0!important;border-color:#d33!important}
+.feedback{
+  padding:15px;
+  border-radius:10px;
+  margin:15px 0;
+  display:none;
+  line-height:1.5;
+}
+.next,.start,.restart{
+  background:#087c72;
+  color:white;
+  border:0;
+  padding:13px 22px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.next{display:none;width:100%;margin-top:12px}
+.start{display:block;margin:25px auto}
+.result{text-align:center;display:none}
+.result h2{color:#087c72;font-size:30px}
+.result p{font-size:18px}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+<h1>🩺 MedQuest</h1>
+<p class="subtitle">NEET PG Medical Challenge</p>
+
+<div id="startScreen">
+  <p style="text-align:center">
+    Test your medical knowledge with clinical MCQs.
+  </p>
+  <p style="text-align:center;color:#65777d">
+    10 questions · 15 seconds each · Instant explanations
+  </p>
+  <button class="start" onclick="startGame()">Start Quiz</button>
+</div>
+
+<div id="quizScreen" class="hidden">
+
+  <div class="stats">
+    <span id="questionNo">Question 1/10</span>
+    <span id="score">Score: 0</span>
+    <span id="timer">⏱ 15s</span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progress"></div>
+  </div>
+
+  <div class="question" id="question"></div>
+
+  <div id="options"></div>
+
+  <div class="feedback" id="feedback"></div>
+
+  <button class="next" id="nextBtn" onclick="nextQuestion()">
+    Next Question →
+  </button>
+
+</div>
+
+<div class="result" id="resultScreen">
+  <h2>Quiz Completed!</h2>
+  <p id="finalScore"></p>
+  <p id="percentage"></p>
+  <p id="message"></p>
+  <button class="restart" onclick="restartGame()">Play Again</button>
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"Which is the most common cause of nephrotic syndrome in children?",
+options:["Focal segmental glomerulosclerosis","Minimal change disease","Membranous nephropathy","IgA nephropathy"],
+answer:1,
+explanation:"Minimal change disease is the most common cause of nephrotic syndrome in children. It typically responds well to corticosteroids."
+},
+
+{
+q:"Which organism is classically associated with pseudomembranous colitis?",
+options:["E. coli","Clostridioides difficile","Salmonella typhi","Shigella"],
+answer:1,
+explanation:"Clostridioides difficile produces toxins A and B, causing antibiotic-associated pseudomembranous colitis."
+},
+
+{
+q:"The most common site of ectopic pregnancy is:",
+options:["Ovary","Cervix","Ampulla of fallopian tube","Interstitial portion"],
+answer:2,
+explanation:"The ampullary portion of the fallopian tube is the most common site of ectopic pregnancy."
+},
+
+{
+q:"Which vitamin deficiency causes subacute combined degeneration of spinal cord?",
+options:["Vitamin B1","Vitamin B6","Vitamin B12","Vitamin C"],
+answer:2,
+explanation:"Vitamin B12 deficiency causes demyelination of the posterior columns and lateral corticospinal tracts."
+},
+
+{
+q:"The drug of choice for acute anaphylaxis is:",
+options:["Hydrocortisone","Chlorpheniramine","Adrenaline","Salbutamol"],
+answer:2,
+explanation:"Intramuscular adrenaline (epinephrine) is the first-line treatment for anaphylaxis. It is administered into the anterolateral thigh."
+},
+
+{
+q:"Which cranial nerve supplies the lateral rectus muscle?",
+options:["Oculomotor nerve","Trochlear nerve","Abducens nerve","Optic nerve"],
+answer:2,
+explanation:"The lateral rectus is supplied by the abducens nerve (CN VI). Remember LR6 SO4, all others III."
+},
+
+{
+q:"Which is the most common type of thyroid carcinoma?",
+options:["Medullary","Follicular","Papillary","Anaplastic"],
+answer:2,
+explanation:"Papillary thyroid carcinoma is the most common thyroid malignancy and commonly spreads through lymphatics."
+},
+
+{
+q:"Auer rods are characteristically seen in:",
+options:["ALL","AML","CLL","CML"],
+answer:1,
+explanation:"Auer rods are needle-shaped cytoplasmic inclusions containing myeloperoxidase-positive granules, characteristic of myeloid blasts."
+},
+
+{
+q:"Which antibody is most characteristic of systemic lupus erythematosus and correlates with disease activity?",
+options:["Anti-centromere","Anti-dsDNA","Anti-Jo-1","Anti-CCP"],
+answer:1,
+explanation:"Anti-double-stranded DNA antibodies are relatively specific for SLE and may correlate with disease activity, particularly lupus nephritis."
+},
+
+{
+q:"The antidote for paracetamol poisoning is:",
+options:["Atropine","Naloxone","N-acetylcysteine","Flumazenil"],
+answer:2,
+explanation:"N-acetylcysteine replenishes glutathione and helps detoxify the toxic metabolite NAPQI."
+}
+
+];
+
+let current=0;
+let points=0;
+let time=15;
+let timer;
+let answered=false;
+
+function startGame(){
+  current=0;
+  points=0;
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("resultScreen").style.display="none";
+  document.getElementById("quizScreen").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion(){
+
+  answered=false;
+  time=15;
+
+  const q=questions[current];
+
+  document.getElementById("questionNo").textContent=
+    `Question ${current+1}/${questions.length}`;
+
+  document.getElementById("score").textContent=
+    `Score: ${points}`;
+
+  document.getElementById("question").textContent=q.q;
+
+  document.getElementById("progress").style.width=
+    `${(current/questions.length)*100}%`;
+
+  document.getElementById("feedback").style.display="none";
+  document.getElementById("nextBtn").style.display="none";
+
+  const options=document.getElementById("options");
+  options.innerHTML="";
+
+  q.options.forEach((option,index)=>{
+
+    const button=document.createElement("button");
+    button.className="option";
+    button.textContent=
+      String.fromCharCode(65+index)+". "+option;
+
+    button.onclick=()=>selectAnswer(index,button);
+
+    options.appendChild(button);
+
+  });
+
+  updateTimer();
+
+  clearInterval(timer);
+
+  timer=setInterval(()=>{
+
+    time--;
+    updateTimer();
+
+    if(time<=0){
+      clearInterval(timer);
+      if(!answered) selectAnswer(-1,null);
+    }
+
+  },1000);
+}
+
+function updateTimer(){
+  document.getElementById("timer").textContent=
+    `⏱ ${time}s`;
+}
+
+function selectAnswer(index,selected){
+
+  if(answered)return;
+
+  answered=true;
+  clearInterval(timer);
+
+  const q=questions[current];
+  const buttons=document.querySelectorAll(".option");
+
+  buttons.forEach((button,i)=>{
+    button.disabled=true;
+    if(i===q.answer)button.classList.add("correct");
+  });
+
+  const feedback=document.getElementById("feedback");
+
+  if(index===q.answer){
+
+    points++;
+    feedback.style.background="#d8f5df";
+    feedback.innerHTML="<b>Correct! ✓</b><br>"+q.explanation;
+
+  }else{
+
+    if(selected)selected.classList.add("wrong");
+
+    feedback.style.background="#ffe0e0";
+
+    feedback.innerHTML=
+      `<b>${index===-1?"Time's up!":"Incorrect!"}</b><br>
+      Correct answer: ${q.options[q.answer]}<br>
+      ${q.explanation}`;
+
+  }
+
+  feedback.style.display="block";
+
+  document.getElementById("score").textContent=
+    `Score: ${points}`;
+
+  document.getElementById("nextBtn").style.display="block";
+
+  document.getElementById("nextBtn").textContent=
+    current===questions.length-1?"View Results →":"Next Question →";
+}
+
+function nextQuestion(){
+
+  current++;
+
+  if(current<questions.length){
+    showQuestion();
+  }else{
+    showResults();
+  }
+
+}
+
+function showResults(){
+
+  clearInterval(timer);
+
+  document.getElementById("quizScreen").classList.add("hidden");
+
+  const result=document.getElementById("resultScreen");
+  result.style.display="block";
+
+  const percent=Math.round(points/questions.length*100);
+
+  document.getElementById("finalScore").textContent=
+    `You scored ${points} out of ${questions.length}`;
+
+  document.getElementById("percentage").textContent=
+    `Accuracy: ${percent}%`;
+
+  let message;
+
+  if(percent>=80)message="Excellent performance! Keep it up.";
+  else if(percent>=60)message="Good work! A little more revision will help.";
+  else message="Keep practising. Review the explanations and try again.";
+
+  document.getElementById("message").textContent=message;
+
+  document.getElementById("progress").style.width="100%";
+}
+
+function restartGame(){
+  document.getElementById("resultScreen").style.display="none";
+  document.getElementById("startScreen").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
