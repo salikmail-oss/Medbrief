@@ -1,95 +1,954 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Five selected medical and public-health headlines.">
+<meta name="description" content="MEDBrief - Medical news, research and healthcare updates.">
 <title>MEDBrief | Medical News</title>
+
 <style>
-:root{--ink:#19313b;--muted:#687d83;--bg:#f3f8f7;--teal:#147d78;--teal2:#0f625e;--line:#e1ece9;--white:#fff;--soft:#e7f3f0}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 90% 0%,#dcefeb 0,transparent 27rem),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-header{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{max-width:1080px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:850;letter-spacing:-.6px}
-.logo{width:34px;height:34px;border-radius:11px;background:var(--teal);color:white;display:grid;place-items:center;font-size:22px}
-.nav small{color:var(--muted);font-weight:600}
-main{max-width:1080px;margin:auto;padding:54px 22px 60px}
-.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #d3e8e2;background:var(--soft);color:var(--teal2);padding:7px 12px;border-radius:30px;text-transform:uppercase;letter-spacing:1px;font-size:.68rem;font-weight:800}
-.dot{height:7px;width:7px;border-radius:50%;background:#e28a69;box-shadow:0 0 0 4px #e28a6922}
-h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:.98;letter-spacing:-3px;margin:20px 0 13px}
-h1 span{color:var(--teal)}
-.intro{max-width:650px;color:var(--muted);line-height:1.7;margin:0;font-size:1rem}
-.section{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:43px 0 18px}
-.section h2{margin:0;font-size:1.2rem;letter-spacing:-.4px}
-.section p{margin:0;color:var(--muted);font-size:.8rem}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-article{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:23px;min-height:245px;display:flex;flex-direction:column;box-shadow:0 12px 32px #234b4810;transition:.2s}
-article:hover{transform:translateY(-3px);box-shadow:0 17px 38px #234b481a}
-article.feature{grid-column:span 2;background:linear-gradient(115deg,#fff 45%,#eaf5f2);min-height:255px}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
-.tag{background:var(--soft);color:var(--teal2);border-radius:30px;padding:6px 10px;font-size:.66rem;text-transform:uppercase;letter-spacing:.7px;font-weight:800}
-.date{font-size:.72rem;color:#91a3a4;font-weight:700}
-h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.45px;margin:0 0 11px}
-.feature h3{font-size:clamp(1.45rem,3vw,1.95rem);max-width:800px}
-.summary{font-size:.89rem;line-height:1.65;color:var(--muted);margin:0 0 20px}
-.bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.publisher{font-size:.73rem;color:var(--muted);font-weight:650}
-a.read{color:var(--teal2);font-size:.8rem;font-weight:800;text-decoration:none;white-space:nowrap}
-a.read:hover{text-decoration:underline}
-.note{margin-top:23px;border-left:3px solid var(--teal);padding:10px 14px;color:var(--muted);font-size:.78rem;line-height:1.6;background:#ffffff8c;border-radius:0 9px 9px 0}
-footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:.75rem;line-height:1.6}
-footer strong{color:var(--ink)}
-@media(max-width:680px){main{padding:38px 16px 45px}.nav{padding:13px 16px}.nav small{display:none}h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}article.feature{grid-column:span 1}.section{align-items:start;flex-direction:column}footer{flex-direction:column}}
+:root {
+  --teal: #087c72;
+  --dark: #123b3d;
+  --light: #e5f5f1;
+  --bg: #f5f8f7;
+  --text: #193139;
+  --muted: #65777d;
+  --white: #fff;
+  --border: #e1eae6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+.container {
+  width: min(1150px, 92%);
+  margin: auto;
+}
+
+/* HEADER */
+
+.topbar {
+  background: var(--dark);
+  color: white;
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--teal);
+}
+
+.logo span { color: var(--dark); }
+
+nav {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  border: 0;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: bold;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--light);
+  color: var(--teal);
+}
+
+/* GENERAL */
+
+main { padding: 30px 0 60px; }
+
+.page { display: none; }
+.page.active { display: block; }
+
+h1, h2, h3 { line-height: 1.25; }
+
+.muted { color: var(--muted); }
+
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: bold;
+}
+
+.primary {
+  background: var(--teal);
+  color: white;
+}
+
+.secondary {
+  background: white;
+  color: var(--teal);
+  border: 1px solid var(--border);
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(120deg, #123b3d, #087c72);
+  color: white;
+  border-radius: 20px;
+  padding: 48px;
+  margin-bottom: 35px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 10px 0;
+}
+
+.hero p {
+  max-width: 620px;
+  color: #d9eeea;
+}
+
+.hero .btn { margin: 10px 8px 0 0; }
+
+/* SECTION HEADINGS */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 28px 0 17px;
+}
+
+.section-heading h2 { margin: 0; }
+
+/* NEWS CARDS */
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 19px;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #123b3d12;
+}
+
+.category {
+  color: var(--teal);
+  background: var(--light);
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.card h3 { margin: 14px 0 8px; }
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-top: auto;
+  font-size: 12px;
+}
+
+.card-footer a {
+  color: var(--teal);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.save {
+  border: 0;
+  background: #f1f5f4;
+  border-radius: 8px;
+  padding: 6px 9px;
+  color: var(--text);
+}
+
+.save.saved {
+  color: #a36b00;
+  background: #fff2d6;
+}
+
+/* FILTERS */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.filter {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 8px 14px;
+}
+
+.filter.active {
+  background: var(--teal);
+  color: white;
+}
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-row input,
+.search-row select {
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+}
+
+/* PANELS AND FORMS */
+
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+  max-width: 780px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field.full { grid-column: 1 / -1; }
+
+.field label { font-weight: bold; font-size: 14px; }
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fbfdfc;
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.success {
+  display: none;
+  background: #e4f6ed;
+  color: #17633e;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 15px;
+}
+
+.success.show { display: block; }
+
+/* TOPICS */
+
+.topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.topic {
+  padding: 14px 18px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: bold;
+  color: var(--teal);
+}
+
+.topic:hover {
+  background: var(--light);
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 35px 0;
+  margin-top: 35px;
+}
+
+footer p {
+  color: #c5ded8;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .news-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 600px) {
+  .news-grid,
+  .form-grid { grid-template-columns: 1fr; }
+
+  .field.full { grid-column: auto; }
+
+  .hero { padding: 28px 22px; }
+
+  .header-inner { justify-content: center; }
+
+  nav { justify-content: center; }
+
+  nav button { padding: 8px; font-size: 13px; }
+}
 </style>
 </head>
+
 <body>
-<header><div class="nav"><div class="brand"><span class="logo">+</span> MEDBrief</div><small>Medicine · Research · Public health</small></div></header>
-<main>
-  <div class="kicker"><span class="dot"></span> Medical news desk</div>
-  <h1>Medicine moves.<br><span>Stay informed.</span></h1>
-  <p class="intro">A concise selection of recent medical, clinical-research and public-health stories. Open the original report for full details and context.</p>
 
-  <div class="section"><h2>Five headlines to know</h2><p>Selected December 2026 coverage</p></div>
-  <section class="grid" aria-label="Medical news headlines">
-    <article class="feature">
-      <div class="meta"><span class="tag">Global health</span><span class="date">8 DEC 2026</span></div>
-      <h3>Water, sanitation and hygiene improvements saved 3.8 million lives since 2000, WHO reports</h3>
-      <p class="summary">The WHO highlights major gains from improved water, sanitation and hygiene, while warning that vulnerable communities continue to carry a disproportionate burden.</p>
-      <div class="bottom"><span class="publisher">World Health Organization</span><a class="read" href="https://www.who.int/news-room/headlines/1?=cddfc1d3-f1ad-44cf-bd2f-98ddca7159ed" target="_blank" rel="noopener">Read report ↗</a></div>
-    </article>
+<div class="topbar">
+  <div class="container">
+    MEDBrief — Medical News & Evidence Digest
+  </div>
+</div>
 
-    <article>
-      <div class="meta"><span class="tag">Vaccination</span><span class="date">7 DEC 2026</span></div>
-      <h3>Fewer US infants are vaccinated against hepatitis B amid policy changes</h3>
-      <p class="summary">A BMJ report examines changes in infant hepatitis B vaccination and the implications for prevention of a potentially chronic viral infection.</p>
-      <div class="bottom"><span class="publisher">The BMJ</span><a class="read" href="https://www.bmj.com/news/news?page=3078" target="_blank" rel="noopener">Read coverage ↗</a></div>
-    </article>
+<header>
+  <div class="container header-inner">
 
-    <article>
-      <div class="meta"><span class="tag">Infectious disease</span><span class="date">4 DEC 2026</span></div>
-      <h3>The US lost measles elimination status — what happens next?</h3>
-      <p class="summary">JAMA Medical News discusses the loss of measles elimination status and the public-health steps needed to regain it.</p>
-      <div class="bottom"><span class="publisher">JAMA</span><a class="read" href="https://jamanetwork.com/journals/jama/newonline/2026/12" target="_blank" rel="noopener">Read article ↗</a></div>
-    </article>
+    <div class="logo">✚ MED<span>Brief</span></div>
 
-    <article>
-      <div class="meta"><span class="tag">Respiratory medicine</span><span class="date">11 DEC 2026</span></div>
-      <h3>South Australia plans a large long-term study to better understand COPD</h3>
-      <p class="summary">A planned cohort of 4,500 people will be followed over three years, using clinical information and advanced methods to investigate how COPD progresses and how care might be tailored.</p>
-      <div class="bottom"><span class="publisher">Medical Journal of Australia · InSight+</span><a class="read" href="https://insightplus.mja.com.au/2026/45/the-consult-your-weekly-wrap-up-of-healthcare-news-2-2-2-2" target="_blank" rel="noopener">Read summary ↗</a></div>
-    </article>
+    <nav id="navigation">
+      <button class="active" data-page="home">Home</button>
+      <button data-page="latest">Latest News</button>
+      <button data-page="topics">Topics</button>
+      <button data-page="saved">Saved</button>
+      <button data-page="feedback">Feedback</button>
+      <button data-page="about">About</button>
+    </nav>
 
-    <article>
-      <div class="meta"><span class="tag">Neurology &amp; ageing</span><span class="date">11 DEC 2026</span></div>
-      <h3>Food insecurity linked with higher dementia risk factors in older adults</h3>
-      <p class="summary">An Australian research report describes an association between severe food insecurity and modifiable dementia-risk factors among people aged 50 and over.</p>
-      <div class="bottom"><span class="publisher">Medical Journal of Australia · InSight+</span><a class="read" href="https://insightplus.mja.com.au/2026/45/the-consult-your-weekly-wrap-up-of-healthcare-news-2-2-2-2" target="_blank" rel="noopener">Read summary ↗</a></div>
-    </article>
-  </section>
+  </div>
+</header>
 
-  <div class="note"><strong>Editorial note:</strong> This page is a compact news digest, not clinical guidance. Headlines and summaries are paraphrased from the linked publishers. Check the original report for details, dates and any updates.</div>
-  <footer><div><strong>MEDBrief</strong><br>A clean reading space for medicine and health.</div><div>For educational reading. Not a substitute for clinical guidelines or professional judgement.</div></footer>
+<main class="container">
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+  <div class="hero">
+    <p>READ WIDELY. THINK CRITICALLY.</p>
+    <h1>Medical news,<br>without the noise.</h1>
+
+    <p>
+      Your daily destination for medical news, clinical research,
+      public health developments and healthcare updates.
+    </p>
+
+    <button class="btn secondary" onclick="showPage('latest')">
+      Explore latest news →
+    </button>
+
+    <button class="btn primary" onclick="showPage('about')">
+      About MEDBrief
+    </button>
+  </div>
+
+  <div class="section-heading">
+    <h2>Editor's Picks</h2>
+    <button class="btn primary" onclick="showPage('latest')">
+      View all →
+    </button>
+  </div>
+
+  <div class="news-grid" id="homeNews"></div>
+
+</section>
+
+<!-- LATEST NEWS -->
+
+<section class="page" id="latest">
+
+  <h1>Latest Medical News</h1>
+  <p class="muted">Explore the latest stories and medical developments.</p>
+
+  <div class="section-heading">
+    <div class="search-row">
+      <input id="search" placeholder="Search medical news...">
+      <select id="sort">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="az">A–Z</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter active" data-category="All">All</button>
+    <button class="filter" data-category="Public Health">Public Health</button>
+    <button class="filter" data-category="Research">Research</button>
+    <button class="filter" data-category="Clinical Practice">Clinical Practice</button>
+    <button class="filter" data-category="Medical Education">Medical Education</button>
+    <button class="filter" data-category="Global Health">Global Health</button>
+  </div>
+
+  <p class="muted" id="resultCount"></p>
+
+  <div class="news-grid" id="allNews"></div>
+
+</section>
+
+<!-- TOPICS -->
+
+<section class="page" id="topics">
+
+  <h1>Explore Medical Topics</h1>
+  <p class="muted">Choose a category to explore relevant stories.</p>
+
+  <div class="topic-list">
+    <button class="topic" onclick="chooseTopic('Public Health')">🌍 Public Health</button>
+    <button class="topic" onclick="chooseTopic('Research')">🔬 Research</button>
+    <button class="topic" onclick="chooseTopic('Clinical Practice')">🩺 Clinical Practice</button>
+    <button class="topic" onclick="chooseTopic('Medical Education')">📚 Medical Education</button>
+    <button class="topic" onclick="chooseTopic('Global Health')">🤝 Global Health</button>
+  </div>
+
+</section>
+
+<!-- SAVED STORIES -->
+
+<section class="page" id="saved">
+
+  <h1>Saved Articles</h1>
+  <p class="muted">Your personal medical reading list.</p>
+
+  <div class="news-grid" id="savedNews"></div>
+
+</section>
+
+<!-- FEEDBACK -->
+
+<section class="page" id="feedback">
+
+  <h1>Feedback & Suggestions</h1>
+  <p class="muted">
+    Help us make MEDBrief more useful for students and healthcare professionals.
+  </p>
+
+  <div class="panel">
+
+    <form id="feedbackForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="feedbackType">Feedback category</label>
+          <select id="feedbackType" required>
+            <option value="">Select category</option>
+            <option>Suggest a medical news story</option>
+            <option>Request a topic</option>
+            <option>Report incorrect information</option>
+            <option>Website problem</option>
+            <option>General feedback</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address (optional)</label>
+          <input type="email" id="email" placeholder="you@example.com">
+        </div>
+
+        <div class="field full">
+          <label for="message">Your message</label>
+          <textarea id="message" required
+            placeholder="Write your suggestions here..."></textarea>
+        </div>
+
+        <div class="field full">
+          <button class="btn primary" type="submit">
+            Submit Feedback →
+          </button>
+        </div>
+
+      </div>
+
+    </form>
+
+    <div class="success" id="feedbackSuccess">
+      Thank you! Your feedback has been saved in this browser demo.
+    </div>
+
+    <p class="muted">
+      Note: This demo stores feedback locally. Connect a form service
+      or backend to receive submissions from website visitors.
+      Do not submit confidential patient information.
+    </p>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Subscribe to MEDBrief</h2>
+    <p class="muted">Get updates and editorial highlights.</p>
+
+    <form id="newsletterForm" class="search-row">
+      <input type="email" id="newsletterEmail"
+        placeholder="Enter your email address" required>
+      <button class="btn primary">Subscribe</button>
+    </form>
+
+    <div class="success" id="newsletterSuccess">
+      Thank you for subscribing to MEDBrief!
+    </div>
+
+    <p class="muted">
+      Demo only: no email is sent or subscription created.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+
+  <h1>About MEDBrief</h1>
+
+  <div class="panel">
+
+    <h2>Our Mission</h2>
+
+    <p>
+      MEDBrief aims to make medical news and healthcare developments
+      accessible through a clean, informative and easy-to-navigate platform.
+    </p>
+
+    <h2>What We Cover</h2>
+
+    <ul>
+      <li>Medical research and clinical trials</li>
+      <li>Public health developments</li>
+      <li>Global healthcare news</li>
+      <li>Clinical practice updates</li>
+      <li>Medical education</li>
+      <li>Healthcare technology</li>
+    </ul>
+
+    <h2>Editorial Disclaimer</h2>
+
+    <p>
+      MEDBrief is intended for educational and informational purposes.
+      Articles should be checked against original research, official
+      guidelines and trusted medical sources. Content is not a substitute
+      for professional clinical judgement.
+    </p>
+
+    <p>
+      The initial headlines on this template are illustrative examples.
+      Verify all news, dates, statistics and links before publication.
+    </p>
+
+  </div>
+
+</section>
+
 </main>
+
+<footer>
+  <div class="container">
+    <h2>✚ MEDBrief</h2>
+    <p>Medical news. Research. Evidence. Knowledge.</p>
+    <p>© 2026 MEDBrief. All rights reserved.</p>
+    <p>Always verify medical information with original sources.</p>
+  </div>
+</footer>
+
+<script>
+
+// SAMPLE NEWS DATA
+// Replace these example entries with verified current news.
+
+const articles = [
+  {
+    id: 1,
+    category: "Public Health",
+    title: "Clean Water, Sanitation and Global Health",
+    summary: "Understanding the role of water, sanitation and hygiene in preventing disease and improving population health.",
+    source: "WHO News",
+    date: "2026-12-08",
+    url: "https://www.who.int/news"
+  },
+  {
+    id: 2,
+    category: "Clinical Practice",
+    title: "Vaccination Policy and Population Protection",
+    summary: "Exploring immunisation strategies, vaccine confidence and the importance of sustained vaccination coverage.",
+    source: "BMJ News",
+    date: "2026-12-07",
+    url: "https://www.bmj.com/news"
+  },
+  {
+    id: 3,
+    category: "Research",
+    title: "Measles Surveillance and Disease Elimination",
+    summary: "The importance of surveillance, immunisation and rapid public-health response in controlling outbreaks.",
+    source: "JAMA",
+    date: "2026-12-04",
+    url: "https://jamanetwork.com/"
+  },
+  {
+    id: 4,
+    category: "Global Health",
+    title: "Chronic Respiratory Disease: Improving Long-Term Care",
+    summary: "Examining the burden of chronic respiratory illness and opportunities for better continuity of care.",
+    source: "Medical Journal of Australia",
+    date: "2026-12-02",
+    url: "https://insightplus.mja.com.au/"
+  },
+  {
+    id: 5,
+    category: "Medical Education",
+    title: "Food Insecurity and Long-Term Brain Health",
+    summary: "Understanding the relationship between social determinants, nutrition and long-term health outcomes.",
+    source: "Medical Journal of Australia",
+    date: "2026-11-28",
+    url: "https://insightplus.mja.com.au/"
+  }
+];
+
+// SAVED ARTICLES
+
+let saved = JSON.parse(
+  localStorage.getItem("medbriefSaved") || "[]"
+);
+
+let currentCategory = "All";
+
+// NAVIGATION
+
+function showPage(page) {
+
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === page
+    );
+  });
+
+  if (page === "saved") renderSaved();
+  if (page === "latest") renderNews();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+// CREATE NEWS CARD
+
+function createCard(article) {
+
+  const isSaved = saved.includes(article.id);
+
+  return `
+    <article class="card">
+
+      <div>
+        <span class="category">${article.category}</span>
+
+        <button class="save ${isSaved ? "saved" : ""}"
+          onclick="toggleSave(${article.id})">
+          ${isSaved ? "★ Saved" : "☆ Save"}
+        </button>
+      </div>
+
+      <h3>${article.title}</h3>
+
+      <p>${article.summary}</p>
+
+      <div class="card-footer">
+        <span>${article.source}</span>
+
+        <a href="${article.url}"
+          target="_blank" rel="noopener noreferrer">
+          Read source ↗
+        </a>
+      </div>
+
+    </article>
+  `;
+}
+
+// HOME NEWS
+
+function renderHome() {
+  document.getElementById("homeNews").innerHTML =
+    articles.slice(0, 3).map(createCard).join("");
+}
+
+// ALL NEWS
+
+function renderNews() {
+
+  const search = document
+    .getElementById("search").value.toLowerCase();
+
+  const sort = document.getElementById("sort").value;
+
+  let filtered = articles.filter(article => {
+
+    const matchesCategory =
+      currentCategory === "All" ||
+      article.category === currentCategory;
+
+    const matchesSearch =
+      (article.title + article.summary + article.category)
+      .toLowerCase()
+      .includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  if (sort === "newest") {
+    filtered.sort((a,b) => b.date.localeCompare(a.date));
+  }
+
+  if (sort === "oldest") {
+    filtered.sort((a,b) => a.date.localeCompare(b.date));
+  }
+
+  if (sort === "az") {
+    filtered.sort((a,b) => a.title.localeCompare(b.title));
+  }
+
+  document.getElementById("resultCount").textContent =
+    `Showing ${filtered.length} of ${articles.length} stories`;
+
+  document.getElementById("allNews").innerHTML =
+    filtered.length
+      ? filtered.map(createCard).join("")
+      : "<p>No matching articles found.</p>";
+}
+
+// FILTERS
+
+document.querySelectorAll(".filter").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    currentCategory = button.dataset.category;
+
+    document.querySelectorAll(".filter").forEach(b => {
+      b.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    renderNews();
+  });
+
+});
+
+function chooseTopic(topic) {
+
+  currentCategory = topic;
+
+  document.querySelectorAll(".filter").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.category === topic
+    );
+  });
+
+  document.getElementById("search").value = "";
+
+  showPage("latest");
+}
+
+// SEARCH AND SORT
+
+document.getElementById("search")
+  .addEventListener("input", renderNews);
+
+document.getElementById("sort")
+  .addEventListener("change", renderNews);
+
+// BOOKMARKS
+
+function toggleSave(id) {
+
+  if (saved.includes(id)) {
+    saved = saved.filter(item => item !== id);
+  } else {
+    saved.push(id);
+  }
+
+  localStorage.setItem(
+    "medbriefSaved",
+    JSON.stringify(saved)
+  );
+
+  renderHome();
+  renderNews();
+  renderSaved();
+}
+
+function renderSaved() {
+
+  const savedArticles = articles.filter(article =>
+    saved.includes(article.id)
+  );
+
+  document.getElementById("savedNews").innerHTML =
+    savedArticles.length
+      ? savedArticles.map(createCard).join("")
+      : "<p>You have not saved any articles yet.</p>";
+}
+
+// FEEDBACK FORM
+
+document.getElementById("feedbackForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const feedback = {
+      type: document.getElementById("feedbackType").value,
+      email: document.getElementById("email").value,
+      message: document.getElementById("message").value,
+      date: new Date().toISOString()
+    };
+
+    const previous = JSON.parse(
+      localStorage.getItem("medbriefFeedback") || "[]"
+    );
+
+    previous.push(feedback);
+
+    localStorage.setItem(
+      "medbriefFeedback",
+      JSON.stringify(previous)
+    );
+
+    document.getElementById("feedbackSuccess")
+      .classList.add("show");
+
+    this.reset();
+  });
+
+// NEWSLETTER FORM
+
+document.getElementById("newsletterForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email =
+      document.getElementById("newsletterEmail").value;
+
+    const subscriptions = JSON.parse(
+      localStorage.getItem("medbriefNewsletter") || "[]"
+    );
+
+    subscriptions.push(email);
+
+    localStorage.setItem(
+      "medbriefNewsletter",
+      JSON.stringify(subscriptions)
+    );
+
+    document.getElementById("newsletterSuccess")
+      .classList.add("show");
+
+    this.reset();
+  });
+
+// INITIALISE WEBSITE
+
+renderHome();
+renderNews();
+renderSaved();
+
+</script>
+
 </body>
 </html>
