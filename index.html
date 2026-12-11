@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Five selected medical and public-health headlines.">
+<title>MEDBrief | Medical News</title>
+<style>
+:root{--ink:#19313b;--muted:#687d83;--bg:#f3f8f7;--teal:#147d78;--teal2:#0f625e;--line:#e1ece9;--white:#fff;--soft:#e7f3f0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 90% 0%,#dcefeb 0,transparent 27rem),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1080px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:850;letter-spacing:-.6px}
+.logo{width:34px;height:34px;border-radius:11px;background:var(--teal);color:white;display:grid;place-items:center;font-size:22px}
+.nav small{color:var(--muted);font-weight:600}
+main{max-width:1080px;margin:auto;padding:54px 22px 60px}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #d3e8e2;background:var(--soft);color:var(--teal2);padding:7px 12px;border-radius:30px;text-transform:uppercase;letter-spacing:1px;font-size:.68rem;font-weight:800}
+.dot{height:7px;width:7px;border-radius:50%;background:#e28a69;box-shadow:0 0 0 4px #e28a6922}
+h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:.98;letter-spacing:-3px;margin:20px 0 13px}
+h1 span{color:var(--teal)}
+.intro{max-width:650px;color:var(--muted);line-height:1.7;margin:0;font-size:1rem}
+.section{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:43px 0 18px}
+.section h2{margin:0;font-size:1.2rem;letter-spacing:-.4px}
+.section p{margin:0;color:var(--muted);font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+article{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:23px;min-height:245px;display:flex;flex-direction:column;box-shadow:0 12px 32px #234b4810;transition:.2s}
+article:hover{transform:translateY(-3px);box-shadow:0 17px 38px #234b481a}
+article.feature{grid-column:span 2;background:linear-gradient(115deg,#fff 45%,#eaf5f2);min-height:255px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.tag{background:var(--soft);color:var(--teal2);border-radius:30px;padding:6px 10px;font-size:.66rem;text-transform:uppercase;letter-spacing:.7px;font-weight:800}
+.date{font-size:.72rem;color:#91a3a4;font-weight:700}
+h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.45px;margin:0 0 11px}
+.feature h3{font-size:clamp(1.45rem,3vw,1.95rem);max-width:800px}
+.summary{font-size:.89rem;line-height:1.65;color:var(--muted);margin:0 0 20px}
+.bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.publisher{font-size:.73rem;color:var(--muted);font-weight:650}
+a.read{color:var(--teal2);font-size:.8rem;font-weight:800;text-decoration:none;white-space:nowrap}
+a.read:hover{text-decoration:underline}
+.note{margin-top:23px;border-left:3px solid var(--teal);padding:10px 14px;color:var(--muted);font-size:.78rem;line-height:1.6;background:#ffffff8c;border-radius:0 9px 9px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:.75rem;line-height:1.6}
+footer strong{color:var(--ink)}
+@media(max-width:680px){main{padding:38px 16px 45px}.nav{padding:13px 16px}.nav small{display:none}h1{letter-spacing:-2px}.grid{grid-template-columns:1fr}article.feature{grid-column:span 1}.section{align-items:start;flex-direction:column}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand"><span class="logo">+</span> MEDBrief</div><small>Medicine · Research · Public health</small></div></header>
+<main>
+  <div class="kicker"><span class="dot"></span> Medical news desk</div>
+  <h1>Medicine moves.<br><span>Stay informed.</span></h1>
+  <p class="intro">A concise selection of recent medical, clinical-research and public-health stories. Open the original report for full details and context.</p>
+
+  <div class="section"><h2>Five headlines to know</h2><p>Selected December 2026 coverage</p></div>
+  <section class="grid" aria-label="Medical news headlines">
+    <article class="feature">
+      <div class="meta"><span class="tag">Global health</span><span class="date">8 DEC 2026</span></div>
+      <h3>Water, sanitation and hygiene improvements saved 3.8 million lives since 2000, WHO reports</h3>
+      <p class="summary">The WHO highlights major gains from improved water, sanitation and hygiene, while warning that vulnerable communities continue to carry a disproportionate burden.</p>
+      <div class="bottom"><span class="publisher">World Health Organization</span><a class="read" href="https://www.who.int/news-room/headlines/1?=cddfc1d3-f1ad-44cf-bd2f-98ddca7159ed" target="_blank" rel="noopener">Read report ↗</a></div>
+    </article>
+
+    <article>
+      <div class="meta"><span class="tag">Vaccination</span><span class="date">7 DEC 2026</span></div>
+      <h3>Fewer US infants are vaccinated against hepatitis B amid policy changes</h3>
+      <p class="summary">A BMJ report examines changes in infant hepatitis B vaccination and the implications for prevention of a potentially chronic viral infection.</p>
+      <div class="bottom"><span class="publisher">The BMJ</span><a class="read" href="https://www.bmj.com/news/news?page=3078" target="_blank" rel="noopener">Read coverage ↗</a></div>
+    </article>
+
+    <article>
+      <div class="meta"><span class="tag">Infectious disease</span><span class="date">4 DEC 2026</span></div>
+      <h3>The US lost measles elimination status — what happens next?</h3>
+      <p class="summary">JAMA Medical News discusses the loss of measles elimination status and the public-health steps needed to regain it.</p>
+      <div class="bottom"><span class="publisher">JAMA</span><a class="read" href="https://jamanetwork.com/journals/jama/newonline/2026/12" target="_blank" rel="noopener">Read article ↗</a></div>
+    </article>
+
+    <article>
+      <div class="meta"><span class="tag">Respiratory medicine</span><span class="date">11 DEC 2026</span></div>
+      <h3>South Australia plans a large long-term study to better understand COPD</h3>
+      <p class="summary">A planned cohort of 4,500 people will be followed over three years, using clinical information and advanced methods to investigate how COPD progresses and how care might be tailored.</p>
+      <div class="bottom"><span class="publisher">Medical Journal of Australia · InSight+</span><a class="read" href="https://insightplus.mja.com.au/2026/45/the-consult-your-weekly-wrap-up-of-healthcare-news-2-2-2-2" target="_blank" rel="noopener">Read summary ↗</a></div>
+    </article>
+
+    <article>
+      <div class="meta"><span class="tag">Neurology &amp; ageing</span><span class="date">11 DEC 2026</span></div>
+      <h3>Food insecurity linked with higher dementia risk factors in older adults</h3>
+      <p class="summary">An Australian research report describes an association between severe food insecurity and modifiable dementia-risk factors among people aged 50 and over.</p>
+      <div class="bottom"><span class="publisher">Medical Journal of Australia · InSight+</span><a class="read" href="https://insightplus.mja.com.au/2026/45/the-consult-your-weekly-wrap-up-of-healthcare-news-2-2-2-2" target="_blank" rel="noopener">Read summary ↗</a></div>
+    </article>
+  </section>
+
+  <div class="note"><strong>Editorial note:</strong> This page is a compact news digest, not clinical guidance. Headlines and summaries are paraphrased from the linked publishers. Check the original report for details, dates and any updates.</div>
+  <footer><div><strong>MEDBrief</strong><br>A clean reading space for medicine and health.</div><div>For educational reading. Not a substitute for clinical guidelines or professional judgement.</div></footer>
+</main>
+</body>
+</html>
