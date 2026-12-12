@@ -19,7 +19,13 @@
   --border: #e1eae6;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -29,8 +35,17 @@ body {
   line-height: 1.6;
 }
 
-button, input, textarea, select { font: inherit; }
-button { cursor: pointer; }
+button, input, textarea, select {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
 
 .container {
   width: min(1150px, 92%);
@@ -50,7 +65,7 @@ header {
   background: white;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
   border-bottom: 1px solid var(--border);
 }
 
@@ -68,9 +83,12 @@ header {
   font-size: 25px;
   font-weight: bold;
   color: var(--teal);
+  white-space: nowrap;
 }
 
-.logo span { color: var(--dark); }
+.logo span {
+  color: var(--dark);
+}
 
 nav {
   display: flex;
@@ -95,14 +113,37 @@ nav button.active {
 
 /* GENERAL */
 
-main { padding: 30px 0 60px; }
+main {
+  padding: 30px 0 60px;
+}
 
-.page { display: none; }
-.page.active { display: block; }
+.page {
+  display: none;
+  animation: fadeIn .25s ease;
+}
 
-h1, h2, h3 { line-height: 1.25; }
+.page.active {
+  display: block;
+}
 
-.muted { color: var(--muted); }
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+}
+
+.muted {
+  color: var(--muted);
+}
 
 .btn {
   display: inline-block;
@@ -112,6 +153,7 @@ h1, h2, h3 { line-height: 1.25; }
   font-weight: bold;
   text-decoration: none;
   text-align: center;
+  transition: .2s;
 }
 
 .primary {
@@ -153,7 +195,9 @@ h1, h2, h3 { line-height: 1.25; }
   color: #d9eeea;
 }
 
-.hero .btn { margin: 10px 8px 0 0; }
+.hero .btn {
+  margin: 10px 8px 0 0;
+}
 
 /* SECTION HEADINGS */
 
@@ -166,7 +210,9 @@ h1, h2, h3 { line-height: 1.25; }
   margin: 28px 0 17px;
 }
 
-.section-heading h2 { margin: 0; }
+.section-heading h2 {
+  margin: 0;
+}
 
 /* NEWS CARDS */
 
@@ -192,6 +238,14 @@ h1, h2, h3 { line-height: 1.25; }
   box-shadow: 0 10px 25px #123b3d12;
 }
 
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .category {
   color: var(--teal);
   background: var(--light);
@@ -202,7 +256,9 @@ h1, h2, h3 { line-height: 1.25; }
   display: inline-block;
 }
 
-.card h3 { margin: 14px 0 8px; }
+.card h3 {
+  margin: 14px 0 8px;
+}
 
 .card p {
   color: var(--muted);
@@ -226,6 +282,10 @@ h1, h2, h3 { line-height: 1.25; }
   text-decoration: none;
 }
 
+.card-footer a:hover {
+  text-decoration: underline;
+}
+
 .save {
   border: 0;
   background: #f1f5f4;
@@ -239,13 +299,13 @@ h1, h2, h3 { line-height: 1.25; }
   background: #fff2d6;
 }
 
-/* MEDQUEST GAME CARD */
+/* MEDQUEST GAME */
 
 .game-card {
   background: linear-gradient(120deg, #e5f5f1, #ffffff);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 25px;
+  border-radius: 18px;
+  padding: 28px;
   margin: 35px 0;
   display: flex;
   justify-content: space-between;
@@ -260,6 +320,11 @@ h1, h2, h3 { line-height: 1.25; }
   box-shadow: 0 10px 25px #123b3d12;
 }
 
+.game-icon {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
 .game-card h2 {
   color: var(--dark);
   margin: 0 0 8px;
@@ -268,19 +333,52 @@ h1, h2, h3 { line-height: 1.25; }
 .game-card p {
   color: var(--muted);
   margin: 0;
-  max-width: 600px;
-}
-
-.game-card .game-icon {
-  font-size: 42px;
-  margin-bottom: 8px;
+  max-width: 620px;
 }
 
 .game-card .btn {
   white-space: nowrap;
 }
 
-/* FILTERS */
+/* TOPIC CARDS */
+
+.topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.topic {
+  padding: 14px 18px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: bold;
+  color: var(--teal);
+  transition: .2s;
+}
+
+.topic:hover {
+  background: var(--light);
+  transform: translateY(-2px);
+}
+
+/* SEARCH AND FILTERS */
+
+.search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-row input,
+.search-row select {
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  min-width: 180px;
+}
 
 .filters {
   display: flex;
@@ -299,20 +397,6 @@ h1, h2, h3 { line-height: 1.25; }
 .filter.active {
   background: var(--teal);
   color: white;
-}
-
-.search-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.search-row input,
-.search-row select {
-  padding: 11px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: white;
 }
 
 /* PANELS AND FORMS */
@@ -338,7 +422,9 @@ h1, h2, h3 { line-height: 1.25; }
   gap: 6px;
 }
 
-.field.full { grid-column: 1 / -1; }
+.field.full {
+  grid-column: 1 / -1;
+}
 
 .field label {
   font-weight: bold;
@@ -369,27 +455,20 @@ h1, h2, h3 { line-height: 1.25; }
   margin-top: 15px;
 }
 
-.success.show { display: block; }
-
-/* TOPICS */
-
-.topic-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.success.show {
+  display: block;
 }
 
-.topic {
-  padding: 14px 18px;
+/* EMPTY STATE */
+
+.empty-state {
   background: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-weight: bold;
-  color: var(--teal);
-}
-
-.topic:hover {
-  background: var(--light);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 25px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+  text-align: center;
 }
 
 /* FOOTER */
@@ -408,29 +487,46 @@ footer p {
 
 /* RESPONSIVE */
 
-@media(max-width: 850px) {
-  .news-grid { grid-template-columns: repeat(2, 1fr); }
+@media(max-width: 900px) {
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-@media(max-width: 600px) {
+@media(max-width: 650px) {
   .news-grid,
-  .form-grid { grid-template-columns: 1fr; }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
 
-  .field.full { grid-column: auto; }
+  .field.full {
+    grid-column: auto;
+  }
 
-  .hero { padding: 28px 22px; }
+  .hero {
+    padding: 28px 22px;
+  }
 
-  .header-inner { justify-content: center; }
+  .header-inner {
+    justify-content: center;
+  }
 
-  nav { justify-content: center; }
+  nav {
+    justify-content: center;
+  }
 
   nav button {
     padding: 8px;
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .game-card {
     padding: 20px;
+  }
+
+  .search-row input,
+  .search-row select {
+    width: 100%;
   }
 }
 </style>
@@ -450,12 +546,12 @@ footer p {
     <div class="logo">✚ MED<span>Brief</span></div>
 
     <nav id="navigation">
-      <button class="active" data-page="home">Home</button>
-      <button data-page="latest">Latest News</button>
-      <button data-page="topics">Topics</button>
-      <button data-page="saved">Saved</button>
-      <button data-page="feedback">Feedback</button>
-      <button data-page="about">About</button>
+      <button type="button" class="active" data-page="home">Home</button>
+      <button type="button" data-page="latest">Latest News</button>
+      <button type="button" data-page="topics">Topics</button>
+      <button type="button" data-page="saved">Saved</button>
+      <button type="button" data-page="feedback">Feedback</button>
+      <button type="button" data-page="about">About</button>
     </nav>
 
   </div>
@@ -477,11 +573,11 @@ footer p {
       public health developments and healthcare updates.
     </p>
 
-    <button class="btn secondary" onclick="showPage('latest')">
+    <button type="button" class="btn secondary" onclick="showPage('latest')">
       Explore latest news →
     </button>
 
-    <button class="btn primary" onclick="showPage('about')">
+    <button type="button" class="btn primary" onclick="showPage('about')">
       About MEDBrief
     </button>
   </div>
@@ -489,7 +585,7 @@ footer p {
   <div class="section-heading">
     <h2>Editor's Picks</h2>
 
-    <button class="btn primary" onclick="showPage('latest')">
+    <button type="button" class="btn primary" onclick="showPage('latest')">
       View all →
     </button>
   </div>
@@ -532,26 +628,50 @@ footer p {
 
   <div class="section-heading">
     <div class="search-row">
-      <input id="search" placeholder="Search medical news...">
 
-      <select id="sort">
+      <input
+        type="search"
+        id="search"
+        placeholder="Search medical news..."
+        aria-label="Search medical news"
+      >
+
+      <select id="sort" aria-label="Sort articles">
         <option value="newest">Newest first</option>
         <option value="oldest">Oldest first</option>
         <option value="az">A–Z</option>
       </select>
+
     </div>
   </div>
 
   <div class="filters" id="filters">
-    <button class="filter active" data-category="All">All</button>
-    <button class="filter" data-category="Public Health">Public Health</button>
-    <button class="filter" data-category="Research">Research</button>
-    <button class="filter" data-category="Clinical Practice">Clinical Practice</button>
-    <button class="filter" data-category="Medical Education">Medical Education</button>
-    <button class="filter" data-category="Global Health">Global Health</button>
+
+    <button type="button" class="filter active" data-category="All">All</button>
+
+    <button type="button" class="filter" data-category="Public Health">
+      Public Health
+    </button>
+
+    <button type="button" class="filter" data-category="Research">
+      Research
+    </button>
+
+    <button type="button" class="filter" data-category="Clinical Practice">
+      Clinical Practice
+    </button>
+
+    <button type="button" class="filter" data-category="Medical Education">
+      Medical Education
+    </button>
+
+    <button type="button" class="filter" data-category="Global Health">
+      Global Health
+    </button>
+
   </div>
 
-  <p class="muted" id="resultCount"></p>
+  <p class="muted" id="resultCount" aria-live="polite"></p>
 
   <div class="news-grid" id="allNews"></div>
 
@@ -569,23 +689,23 @@ footer p {
 
   <div class="topic-list">
 
-    <button class="topic" onclick="chooseTopic('Public Health')">
+    <button type="button" class="topic" onclick="chooseTopic('Public Health')">
       🌍 Public Health
     </button>
 
-    <button class="topic" onclick="chooseTopic('Research')">
+    <button type="button" class="topic" onclick="chooseTopic('Research')">
       🔬 Research
     </button>
 
-    <button class="topic" onclick="chooseTopic('Clinical Practice')">
+    <button type="button" class="topic" onclick="chooseTopic('Clinical Practice')">
       🩺 Clinical Practice
     </button>
 
-    <button class="topic" onclick="chooseTopic('Medical Education')">
+    <button type="button" class="topic" onclick="chooseTopic('Medical Education')">
       📚 Medical Education
     </button>
 
-    <button class="topic" onclick="chooseTopic('Global Health')">
+    <button type="button" class="topic" onclick="chooseTopic('Global Health')">
       🤝 Global Health
     </button>
 
@@ -593,7 +713,7 @@ footer p {
 
 </section>
 
-<!-- SAVED STORIES -->
+<!-- SAVED ARTICLES -->
 
 <section class="page" id="saved">
 
@@ -645,8 +765,11 @@ footer p {
         <div class="field full">
           <label for="message">Your message</label>
 
-          <textarea id="message" required
-            placeholder="Write your suggestions here..."></textarea>
+          <textarea
+            id="message"
+            required
+            placeholder="Write your suggestions here..."
+          ></textarea>
         </div>
 
         <div class="field full">
@@ -659,14 +782,14 @@ footer p {
 
     </form>
 
-    <div class="success" id="feedbackSuccess">
+    <div class="success" id="feedbackSuccess" role="status">
       Thank you! Your feedback has been saved in this browser demo.
     </div>
 
     <p class="muted">
-      Note: This demo stores feedback locally. Connect a form service
-      or backend to receive submissions from website visitors.
-      Do not submit confidential patient information.
+      Demo note: Feedback is stored locally in this browser.
+      Connect a form service or backend to receive submissions
+      from website visitors. Do not submit confidential patient information.
     </p>
 
   </div>
@@ -681,8 +804,13 @@ footer p {
 
     <form id="newsletterForm" class="search-row">
 
-      <input type="email" id="newsletterEmail"
-        placeholder="Enter your email address" required>
+      <input
+        type="email"
+        id="newsletterEmail"
+        placeholder="Enter your email address"
+        aria-label="Newsletter email"
+        required
+      >
 
       <button class="btn primary" type="submit">
         Subscribe
@@ -690,7 +818,7 @@ footer p {
 
     </form>
 
-    <div class="success" id="newsletterSuccess">
+    <div class="success" id="newsletterSuccess" role="status">
       Thank you for subscribing to MEDBrief!
     </div>
 
@@ -766,8 +894,10 @@ footer p {
 
 <script>
 
+// =====================================
 // SAMPLE NEWS DATA
-// Replace these example entries with verified current news.
+// Replace with verified current news.
+// =====================================
 
 const articles = [
   {
@@ -817,44 +947,83 @@ const articles = [
   }
 ];
 
+// =====================================
 // SAVED ARTICLES
+// =====================================
 
-let saved = JSON.parse(
-  localStorage.getItem("medbriefSaved") || "[]"
-);
+function getSavedArticles() {
+  try {
+    const data = JSON.parse(
+      localStorage.getItem("medbriefSaved") || "[]"
+    );
 
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    console.error("Could not load saved articles:", error);
+    return [];
+  }
+}
+
+let saved = getSavedArticles();
 let currentCategory = "All";
 
+// =====================================
 // NAVIGATION
+// =====================================
 
 function showPage(page) {
+
+  const selectedPage = document.getElementById(page);
+
+  if (!selectedPage || !selectedPage.classList.contains("page")) {
+    console.error("Invalid page:", page);
+    return;
+  }
 
   document.querySelectorAll(".page").forEach(section => {
     section.classList.remove("active");
   });
 
-  document.getElementById(page).classList.add("active");
+  selectedPage.classList.add("active");
 
-  document.querySelectorAll("nav button").forEach(button => {
+  document.querySelectorAll("#navigation button").forEach(button => {
     button.classList.toggle(
       "active",
       button.dataset.page === page
     );
   });
 
-  if (page === "saved") renderSaved();
-  if (page === "latest") renderNews();
+  if (page === "saved") {
+    renderSaved();
+  }
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (page === "latest") {
+    renderNews();
+  }
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    showPage(button.dataset.page);
+// Navigation listeners are attached after the DOM is ready.
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  document.querySelectorAll("#navigation button").forEach(button => {
+
+    button.addEventListener("click", function() {
+      showPage(this.dataset.page);
+    });
+
   });
+
 });
 
+// =====================================
 // CREATE NEWS CARD
+// =====================================
 
 function createCard(article) {
 
@@ -863,13 +1032,19 @@ function createCard(article) {
   return `
     <article class="card">
 
-      <div>
+      <div class="card-top">
+
         <span class="category">${article.category}</span>
 
-        <button class="save ${isSaved ? "saved" : ""}"
-          onclick="toggleSave(${article.id})">
+        <button
+          type="button"
+          class="save ${isSaved ? "saved" : ""}"
+          onclick="toggleSave(${article.id})"
+          aria-label="${isSaved ? "Remove bookmark" : "Save article"}"
+        >
           ${isSaved ? "★ Saved" : "☆ Save"}
         </button>
+
       </div>
 
       <h3>${article.title}</h3>
@@ -880,8 +1055,11 @@ function createCard(article) {
 
         <span>${article.source}</span>
 
-        <a href="${article.url}"
-          target="_blank" rel="noopener noreferrer">
+        <a
+          href="${article.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Read source ↗
         </a>
 
@@ -891,7 +1069,9 @@ function createCard(article) {
   `;
 }
 
+// =====================================
 // HOME NEWS
+// =====================================
 
 function renderHome() {
 
@@ -900,14 +1080,19 @@ function renderHome() {
 
 }
 
+// =====================================
 // ALL NEWS
+// =====================================
 
 function renderNews() {
 
-  const search = document
-    .getElementById("search").value.toLowerCase();
+  const searchElement = document.getElementById("search");
+  const sortElement = document.getElementById("sort");
 
-  const sort = document.getElementById("sort").value;
+  if (!searchElement || !sortElement) return;
+
+  const search = searchElement.value.toLowerCase().trim();
+  const sort = sortElement.value;
 
   let filtered = articles.filter(article => {
 
@@ -915,25 +1100,28 @@ function renderNews() {
       currentCategory === "All" ||
       article.category === currentCategory;
 
-    const matchesSearch =
-      (article.title + article.summary + article.category)
-      .toLowerCase()
-      .includes(search);
+    const searchableText = (
+      article.title + " " +
+      article.summary + " " +
+      article.category + " " +
+      article.source
+    ).toLowerCase();
+
+    const matchesSearch = searchableText.includes(search);
 
     return matchesCategory && matchesSearch;
-
   });
 
   if (sort === "newest") {
-    filtered.sort((a,b) => b.date.localeCompare(a.date));
+    filtered.sort((a, b) => b.date.localeCompare(a.date));
   }
 
   if (sort === "oldest") {
-    filtered.sort((a,b) => a.date.localeCompare(b.date));
+    filtered.sort((a, b) => a.date.localeCompare(b.date));
   }
 
   if (sort === "az") {
-    filtered.sort((a,b) => a.title.localeCompare(b.title));
+    filtered.sort((a, b) => a.title.localeCompare(b.title));
   }
 
   document.getElementById("resultCount").textContent =
@@ -942,23 +1130,25 @@ function renderNews() {
   document.getElementById("allNews").innerHTML =
     filtered.length
       ? filtered.map(createCard).join("")
-      : "<p>No matching articles found.</p>";
+      : `<div class="empty-state">No matching articles found. Try another search or category.</div>`;
 
 }
 
-// FILTERS
+// =====================================
+// CATEGORY FILTERS
+// =====================================
 
 document.querySelectorAll(".filter").forEach(button => {
 
-  button.addEventListener("click", () => {
+  button.addEventListener("click", function() {
 
-    currentCategory = button.dataset.category;
+    currentCategory = this.dataset.category;
 
-    document.querySelectorAll(".filter").forEach(b => {
-      b.classList.remove("active");
+    document.querySelectorAll(".filter").forEach(item => {
+      item.classList.remove("active");
     });
 
-    button.classList.add("active");
+    this.classList.add("active");
 
     renderNews();
 
@@ -966,15 +1156,21 @@ document.querySelectorAll(".filter").forEach(button => {
 
 });
 
+// =====================================
+// TOPIC SELECTION
+// =====================================
+
 function chooseTopic(topic) {
 
   currentCategory = topic;
 
   document.querySelectorAll(".filter").forEach(button => {
+
     button.classList.toggle(
       "active",
       button.dataset.category === topic
     );
+
   });
 
   document.getElementById("search").value = "";
@@ -983,7 +1179,9 @@ function chooseTopic(topic) {
 
 }
 
+// =====================================
 // SEARCH AND SORT
+// =====================================
 
 document.getElementById("search")
   .addEventListener("input", renderNews);
@@ -991,20 +1189,34 @@ document.getElementById("search")
 document.getElementById("sort")
   .addEventListener("change", renderNews);
 
+// =====================================
 // BOOKMARKS
+// =====================================
 
 function toggleSave(id) {
 
   if (saved.includes(id)) {
+
     saved = saved.filter(item => item !== id);
+
   } else {
+
     saved.push(id);
+
   }
 
-  localStorage.setItem(
-    "medbriefSaved",
-    JSON.stringify(saved)
-  );
+  try {
+
+    localStorage.setItem(
+      "medbriefSaved",
+      JSON.stringify(saved)
+    );
+
+  } catch (error) {
+
+    alert("Your browser could not save this bookmark.");
+
+  }
 
   renderHome();
   renderNews();
@@ -1021,11 +1233,107 @@ function renderSaved() {
   document.getElementById("savedNews").innerHTML =
     savedArticles.length
       ? savedArticles.map(createCard).join("")
-      : "<p>You have not saved any articles yet.</p>";
+      : `<div class="empty-state">You have not saved any articles yet. Browse the latest news and select ☆ Save.</div>`;
 
 }
 
+// =====================================
 // FEEDBACK FORM
+// =====================================
 
 document.getElementById("feedbackForm")
-  .addEventListener("submit", function(event)
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const feedback = {
+      type: document.getElementById("feedbackType").value,
+      email: document.getElementById("email").value,
+      message: document.getElementById("message").value,
+      date: new Date().toISOString()
+    };
+
+    try {
+
+      const previous = JSON.parse(
+        localStorage.getItem("medbriefFeedback") || "[]"
+      );
+
+      if (!Array.isArray(previous)) {
+        throw new Error("Invalid feedback data");
+      }
+
+      previous.push(feedback);
+
+      localStorage.setItem(
+        "medbriefFeedback",
+        JSON.stringify(previous)
+      );
+
+      document.getElementById("feedbackSuccess")
+        .classList.add("show");
+
+      this.reset();
+
+    } catch (error) {
+
+      alert("Unable to save feedback in this browser.");
+
+    }
+
+  });
+
+// =====================================
+// NEWSLETTER FORM
+// =====================================
+
+document.getElementById("newsletterForm")
+  .addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email =
+      document.getElementById("newsletterEmail").value.trim();
+
+    try {
+
+      const subscriptions = JSON.parse(
+        localStorage.getItem("medbriefNewsletter") || "[]"
+      );
+
+      if (!Array.isArray(subscriptions)) {
+        throw new Error("Invalid subscription data");
+      }
+
+      subscriptions.push(email);
+
+      localStorage.setItem(
+        "medbriefNewsletter",
+        JSON.stringify(subscriptions)
+      );
+
+      document.getElementById("newsletterSuccess")
+        .classList.add("show");
+
+      this.reset();
+
+    } catch (error) {
+
+      alert("Unable to save subscription in this browser.");
+
+    }
+
+  });
+
+// =====================================
+// INITIALISE WEBSITE
+// =====================================
+
+renderHome();
+renderNews();
+renderSaved();
+
+</script>
+
+</body>
+</html>
